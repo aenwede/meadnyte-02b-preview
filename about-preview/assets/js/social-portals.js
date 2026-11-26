@@ -10,7 +10,7 @@
     document.head.append(navigationScript);
   }
 
-  const DATA_URL = "/assets/data/social-portals.json";
+  const DATA_URL = new URL("../data/social-portals.json", document.currentScript.src).href;
   const mounts = [...document.querySelectorAll("[data-social-portals]")];
 
   if (!mounts.length) return;
