@@ -33,6 +33,8 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      - name: Allow artifact registration
+        run: sleep 15
       - name: Deploy preview
         id: deployment
         uses: actions/deploy-pages@v4
