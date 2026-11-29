@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="meadnyte-source-commit" content="d6523bcb2f6f05c0e13ef739796a14388330f8e7">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Media Pitch Listening &amp; Downloads | House of Meadnyte</title>
+  <link rel="stylesheet" href="https://meadnyte.com/assets/css/rooms/room-shell.css?v=06.4">
+  <link rel="stylesheet" href="https://meadnyte.com/assets/css/house-navigation.css?v=nav.2">
+  <link rel="stylesheet" href="https://meadnyte.com/assets/css/rooms/listen.css?v=mobile1-20260910">
+  <link rel="stylesheet" href="https://meadnyte.com/assets/css/social-portals.css">
+  <style>
+.media-pitch .room-stage { max-width: 70rem; padding-top: clamp(6.75rem, 10vw, 9.25rem); }
+.media-pitch .room-opening { margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+.pitch-hero {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: clamp(15rem, 35vw, 24rem);
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--house-rule);
+  background: var(--house-void-soft);
+}
+.pitch-hero img, .pitch-hero::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pitch-hero img { object-fit: cover; object-position: center 45%; z-index: -2; }
+.pitch-hero::after { content: ""; z-index: -1; background: linear-gradient(87deg, #050710 4%, #050710c9 44%, #05071020 100%); }
+.pitch-hero div { padding: clamp(1.25rem, 5vw, 3rem); }
+.pitch-hero .room-opening__eyebrow { margin-bottom: .65rem; }
+.pitch-hero h2, .pitch-section h2 { margin: 0; font-weight: 400; line-height: 1.13; }
+.pitch-hero h2 { max-width: 13ch; font-size: clamp(2.2rem, 6vw, 4.6rem); }
+.pitch-hero p:last-child { margin: .8rem 0 0; color: var(--house-ivory-muted); }
+.pitch-jump { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; padding: .7rem 0; border-bottom: 1px solid var(--house-rule); }
+.pitch-jump a, .pitch-track a, .pitch-contact a { color: var(--house-gold-bright); text-underline-offset: .25em; }
+.pitch-jump a { display: inline-flex; align-items: center; min-height: 44px; font: 600 .88rem/1.4 var(--house-ui); }
+.pitch-section { margin: clamp(2rem, 5vw, 4rem) 0; scroll-margin-top: 1rem; }
+.pitch-section h2 { font-size: clamp(1.75rem, 4vw, 2.7rem); }
+.pitch-section header { margin-bottom: .9rem; }
+.pitch-section header p { margin: .35rem 0; color: var(--house-ivory-muted); }
+.pitch-list { padding: 0; margin: 0; list-style: none; }
+.pitch-track { display: grid; grid-template-columns: minmax(12.5rem, 1.15fr) minmax(13rem, 1fr) auto; align-items: center; gap: .65rem 1rem; }
+.pitch-identity { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); align-items: baseline; gap: .4rem; }
+.pitch-index { color: var(--house-gold); font: 600 .8rem/1.4 var(--house-ui); font-variant-numeric: tabular-nums; }
+.pitch-identity h3 { margin: 0; font-size: 1.16rem; font-weight: 400; line-height: 1.27; overflow-wrap: anywhere; }
+.pitch-read { display: inline-flex; align-items: center; min-height: 32px; font: .83rem/1.4 var(--house-ui); }
+.pitch-player { width: 100%; height: 42px; display: block; color-scheme: dark; }
+.pitch-files { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.pitch-files a { display: inline-flex; min-height: 44px; align-items: center; gap: .42rem; padding: .55rem .7rem; border: 1px solid var(--house-gold-soft); font: 600 .875rem/1.3 var(--house-ui); text-decoration: none; white-space: nowrap; }
+.pitch-files a:first-child { background: #d7b96f; color: #100e09; border-color: #d7b96f; }
+.pitch-files a:hover { box-shadow: inset 0 0 0 1px currentColor; }
+.pitch-files span, .pitch-status { font: .82rem/1.4 var(--house-ui); }
+.pitch-files span { opacity: .86; }
+.pitch-status, .pitch-contact { margin: 0; color: var(--house-ivory-muted); }
+.pitch-contact { padding-top: 1rem; border-top: 1px solid var(--house-rule); }
+.media-pitch :is(a, audio):focus-visible { outline: 2px solid var(--house-gold-bright); outline-offset: 4px; }
+@media (max-width: 900px) {
+  .pitch-track { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .pitch-files { grid-column: 2; }
+}
+@media (max-width: 640px) {
+  .media-pitch .room-stage { padding-top: 1.65rem; }
+  .pitch-track { grid-template-columns: minmax(0, 1fr); padding-inline: .2rem; }
+  .pitch-files { grid-column: 1; }
+  .pitch-files a { flex-wrap: wrap; }
+  .pitch-hero::after { background: linear-gradient(to top, #050710 4%, #050710d9 38%, #0507102b 100%); }
+}
+
+.pitch-preview-note { margin-top: .65rem; }
+.pitch-files .pitch-preview-download {
+  display: inline-flex;
+  align-items: center;
+  gap: .42rem;
+  min-height: 44px;
+  max-width: 100%;
+  padding: .55rem .7rem;
+  border: 1px solid var(--house-gold-soft);
+  background: transparent;
+  color: var(--house-gold-bright);
+  font: 600 .875rem/1.3 var(--house-ui);
+}
+.pitch-files .pitch-preview-download:first-child {
+  background: #d7b96f;
+  color: #100e09;
+  border-color: #d7b96f;
+}
+</style>
+  <script src="https://meadnyte.com/assets/js/house-navigation.js?v=nav.2" defer></script>
+  <script src="https://meadnyte.com/assets/js/room-atmosphere.js" defer></script>
+  <script src="https://meadnyte.com/assets/js/social-portals.js" defer></script>
+  
+</head>
+<body class="house-page media-pitch">
+  <a class="house-skip" href="#main-content">Skip to listening and downloads</a>
+  <div class="house-atmosphere" data-room-atmosphere aria-hidden="true"></div>
+  <div class="house-frame">
+    <header class="house-frame__header"><a class="house-frame__brand" href="https://meadnyte.com/" aria-label="Return to the Meadnyte Threshold"><img src="https://meadnyte.com/assets/img/woodmark.png" alt="The House of Meadnyte"></a><div class="house-navigation"><nav class="house-crumbs" aria-label="Breadcrumb"><a href="https://meadnyte.com/">Meadnyte</a><span aria-hidden="true">/</span><a href="https://meadnyte.com/listen/">Listen</a><span aria-hidden="true">/</span><span aria-current="page">Media pitch</span></nav><details class="house-menu"><summary>Menu</summary><nav class="house-menu__panel" aria-label="House rooms"><a href="https://meadnyte.com/about/">About</a><a href="https://meadnyte.com/house/">House</a><a href="https://meadnyte.com/listen/" aria-current="page">Listen</a><a href="https://meadnyte.com/watch/">Watch</a><a href="https://meadnyte.com/signals/">Signals</a><a href="https://meadnyte.com/contact/">Contact</a></nav></details></div></header>
+    <main id="main-content" class="room-stage">
+      <header class="room-opening">
+        <p class="room-opening__eyebrow">House of Meadnyte · Media review</p>
+        <h1 class="room-opening__title">Listening &amp; Downloads</h1>
+        <p class="room-opening__inscription">Listen to a recording or read the poem.</p><p class="pitch-status pitch-preview-note">Choose a format to download.</p>
+      </header>
+      <div class="room-content-field">
+        <section class="pitch-hero" aria-labelledby="collection-title">
+          <img src="https://meadnyte.com/assets/img/listen/fragments-of-a-listening-soul-hero.webp" alt="">
+          <div>
+            <p class="room-opening__eyebrow">Featured collection</p>
+            <h2 id="collection-title">Fragments of a Listening Soul</h2>
+            <p>Poetry expressed with music by Aham E. Nwede, recording as Meadnyte.</p>
+          </div>
+        </section>
+        <nav class="pitch-jump" aria-label="Jump to recordings">
+          <a href="#fragments">24 poems</a>
+          <a href="#oracle-versions">The Oracle release</a>
+          <a href="#other-releases">Other releases</a>
+          <a href="#soundtrack">You Don’t Know</a>
+        </nav>
+      <section class="pitch-section" id="fragments" aria-labelledby="fragments-title">
+        <header><h2 id="fragments-title">The 24 poems</h2><p>The complete collection in House listening order.</p></header>
+        <ul class="pitch-list room-module--playlist" role="list">
+          <li class="pitch-track" id="five-days-of-hell">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true">01</span>
+              <div><h3>5 Days of Hell</h3><a class="pitch-read" href="https://meadnyte.com/listen/fragments/five-days-of-hell/">Read poem<span class="sr-only"> for 5 Days of Hell</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/fragments/five-days-of-hell.mp3" aria-label="MP3 preview of 5 Days of Hell"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://drive.usercontent.google.com/download?id=1w5UftWXNQbK--4iTzEmavEcJx_XMZeQ8&amp;export=download&amp;confirm=t" aria-label="Download WAV for 5 Days of Hell, 41.4 MB">Download WAV <span>41.4 MB</span></a><a href="https://drive.usercontent.google.com/download?id=1gJn6B4hFFSLrFgerlyNg6J5DeznvHofL&amp;export=download&amp;confirm=t" aria-label="Download FLAC for 5 Days of Hell, 26.8 MB">Download FLAC <span>26.8 MB</span></a><a href="https://meadnyte.com/assets/audio/listen/fragments/five-days-of-hell.mp3" download aria-label="Download MP3 for 5 Days of Hell, 3.3 MB">Download MP3 <span>3.3 MB</span></a></div>
+          </li>
+          <li class="pitch-track" id="strange-affliction">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true">02</span>
+              <div><h3>Strange Affliction</h3><a class="pitch-read" href="https://meadnyte.com/listen/fragments/strange-affliction/">Read poem<span class="sr-only"> for Strange Affliction</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/fragments/strange-affliction.mp3" aria-label="MP3 preview of Strange Affliction"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://drive.usercontent.google.com/download?id=1D6yFmss7D-4iul7_fCGApWUrU4ZwL69z&amp;export=download&amp;confirm=t" aria-label="Download WAV for Strange Affliction, 26.9 MB">Download WAV <span>26.9 MB</span></a><a href="https://drive.usercontent.google.com/download?id=13skhjLXDBt95HSO8o-8S4tzOsyYLLoau&amp;export=download&amp;confirm=t" aria-label="Download FLAC for Strange Affliction, 16.0 MB">Download FLAC <span>16.0 MB</span></a><a href="https://meadnyte.com/assets/audio/listen/fragments/strange-affliction.mp3" download aria-label="Download MP3 for Strange Affliction, 2.2 MB">Download MP3 <span>2.2 MB</span></a></div>
+          </li>
+          <li class="pitch-track" id="agony">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true">03</span>
+              <div><h3>Agony</h3><a class="pitch-read" href="https://meadnyte.com/listen/fragments/agony/">Read poem<span class="sr-only"> for Agony</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/fragments/agony.mp3" aria-label="MP3 preview of Agony"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://drive.usercontent.google.com/download?id=1N4cEEceMLQDm2Te3-IIdGZ3Xi2W80Qv9&amp;export=download&amp;confirm=t" aria-label="Download WAV for Agony, 22.5 MB">Download WAV <span>22.5 MB</span></a><a href="https://drive.usercontent.google.com/download?id=1bvfRvrggvaCrWCfzZCHGLpM14DDVZuD3&amp;export=download&amp;confirm=t" aria-label="Download FLAC for Agony, 14.4 MB">Download FLAC <span>14.4 MB</span></a><a href="https://meadnyte.com/assets/audio/listen/fragments/agony.mp3" download aria-label="Download MP3 for Agony, 1.8 MB">Download MP3 <span>1.8 MB</span></a></div>
+          </li>
+          <li class="pitch-track" id="love">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true">04</span>
+              <div><h3>Love</h3><a class="pitch-read" href="https://meadnyte.com/listen/fragments/love/">Read poem<span class="sr-only"> for Love</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/fragments/love.mp3" aria-label="MP3 preview of Love"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://drive.usercontent.google.com/download?id=1Z5hzTWpjVpuTQLrIcPlbQ-joYkg5fHKX&amp;export=download&amp;confirm=t" aria-label="Download WAV for Love, 46.1 MB">Download WAV <span>46.1 MB</span></a><a href="https://drive.usercontent.google.com/download?id=1JIXhHnl0VEBtFDQ19TZKj9uPNWHAONNF&amp;export=download&amp;confirm=t" aria-label="Download FLAC for Love, 28.9 MB">Download FLAC <span>28.9 MB</span></a><a href="https://meadnyte.com/assets/audio/listen/fragments/love.mp3" download aria-label="Download MP3 for Love, 3.6 MB">Download MP3 <span>3.6 MB</span></a></div>
+          </li>
+          <li class="pitch-track" id="yearning">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true">05</span>
+              <div><h3>Yearning</h3><a class="pitch-read" href="https://meadnyte.com/listen/fragments/yearning/">Read poem<span class="sr-only"> for Yearning</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/fragments/yearning.mp3" aria-label="MP3 preview of Yearning"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://drive.usercontent.google.com/download?id=1VDkJknbd463p9XzfruZ3HyBpT8AMS52S&amp;export=download&amp;confirm=t" aria-label="Download WAV for Yearning, 25.7 MB">Download WAV <span>25.7 MB</span></a><a href="https://drive.usercontent.google.com/download?id=17v_AvBmBUijryvFt7RTSWZCTjasKYzW3&amp;export=download&amp;confirm=t" aria-label="Download FLAC for Yearning, 16.3 MB">Download FLAC <span>16.3 MB</span></a><a href="https://meadnyte.com/assets/audio/listen/fragments/yearning.mp3" download aria-label="Download MP3 for Yearning, 2.1 MB">Download MP3 <span>2.1 MB</span></a></div>
+          </li>
+          <li class="pitch-track" id="you-alone">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true">06</span>
+              <div><h3>You Alone</h3><a class="pitch-read" href="https://meadnyte.com/listen/fragments/you-alone/">Read poem<span class="sr-only"> for You Alone</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/fragments/you-alone.mp3" aria-label="MP3 preview of You Alone"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://drive.usercontent.google.com/download?id=10v0cjBaUzaokAnIwQIkyfb0sEZrKBdPc&amp;export=download&amp;confirm=t" aria-label="Download WAV for You Alone, 35.2 MB">Download WAV <span>35.2 MB</span></a><a href="https://drive.usercontent.google.com/download?id=1ljqHNADfVV7WOUUMN9y3D0GknKnGEBCK&amp;export=download&amp;confirm=t" aria-label="Download FLAC for You Alone, 21.2 MB">Download FLAC <span>21.2 MB</span></a><a href="https://meadnyte.com/assets/audio/listen/fragments/you-alone.mp3" download aria-label="Download MP3 for You Alone, 2.8 MB">Download MP3 <span>2.8 MB</span></a></div>
+          </li>
+          <li class="pitch-track" id="day-youll-finally-be-mine">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true">07</span>
+              <div><h3>The Day You&#x27;ll Finally Be Mine</h3><a class="pitch-read" href="https://meadnyte.com/listen/fragments/day-youll-finally-be-mine/">Read poem<span class="sr-only"> for The Day You&#x27;ll Finally Be Mine</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/fragments/day-youll-finally-be-mine.mp3" aria-label="MP3 preview of The Day You&#x27;ll Finally Be Mine"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://drive.usercontent.google.com/download?id=1dY2L7GAcgAhGrdn_rbvRdfY-csBNTkyh&amp;export=download&amp;confirm=t" aria-label="Download WAV for The Day You&#x27;ll Finally Be Mine, 62.5 MB">Download WAV <span>62.5 MB</span></a><a href="https://drive.usercontent.google.com/download?id=1v4VUXNditaxF-Ot384RD4i2Z9uFyb1a_&amp;export=download&amp;confirm=t" aria-label="Download FLAC for The Day You&#x27;ll Finally Be Mine, 37.8 MB">Download FLAC <span>37.8 MB</span></a><a href="https://meadnyte.com/assets/audio/listen/fragments/day-youll-finally-be-mine.mp3" download aria-label="Download MP3 for The Day You&#x27;ll Finally Be Mine, 4.9 MB">Download MP3 <span>4.9 MB</span></a></div>
+          </li>
+          <li class="pitch-track" id="the-wish">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true">08</span>
+              <div><h3>The Wish</h3><a class="pitch-read" href="https://meadnyte.com/listen/fragments/the-wish/">Read poem<span class="sr-only"> for The Wish</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/fragments/the-wish.mp3" aria-label="MP3 preview of The Wish"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://drive.usercontent.google.com/download?id=1WhegcxaKWmi9X1scmFRYonkzRZgVKChd&amp;export=download&amp;confirm=t" aria-label="Download WAV for The Wish, 17.9 MB">Download WAV <span>17.9 MB</span></a><a href="https://drive.usercontent.google.com/download?id=1BKBEXWe-UVMeqxvwrT6DRMfIHjacCoOl&amp;export=download&amp;confirm=t" aria-label="Download FLAC for The Wish, 9.7 MB">Download FLAC <span>9.7 MB</span></a><a href="https://meadnyte.com/assets/audio/listen/fragments/the-wish.mp3" download aria-label="Download MP3 for The Wish, 1.5 MB">Download MP3 <span>1.5 MB</span></a></div>
+          </li>
+          <li class="pitch-track" id="contemplation">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true">09</span>
+              <div><h3>Contemplation</h3><a class="pitch-read" href="https://meadnyte.com/listen/fragments/contemplation/">Read poem<span class="sr-only"> for Contemplation</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/fragments/contemplation.mp3" aria-label="MP3 preview of Contemplation"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://drive.usercontent.google.com/download?id=1sSEVKn5b1vmVEStBKhuKZXKqWFy8ayao&amp;export=download&amp;confirm=t" aria-label="Download WAV for Contemplation, 19.4 MB">Download WAV <span>19.4 MB</span></a><a href="https://drive.usercontent.google.com/download?id=1osle3Y4Q8jf0I64dEtJcp3rREz8S88Bm&amp;export=download&amp;confirm=t" aria-label="Download FLAC for Contemplation, 11.2 MB">Download FLAC <span>11.2 MB</span></a><a href="https://meadnyte.com/assets/audio/listen/fragments/contemplation.mp3" download aria-label="Download MP3 for Contemplation, 1.5 MB">Download MP3 <span>1.5 MB</span></a></div>
+          </li>
+          <li class="pitch-track" id="identity-crises">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true">10</span>
+              <div><h3>Identity Crises</h3><a class="pitch-read" href="https://meadnyte.com/listen/fragments/identity-crises/">Read poem<span class="sr-only"> for Identity Crises</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/fragments/identity-crises.mp3" aria-label="MP3 preview of Identity Crises"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://drive.usercontent.google.com/download?id=1Jn4h2L9AhwN1KT8xf1YMhC0qryaU3mpA&amp;export=download&amp;confirm=t" aria-label="Download WAV for Identity Crises, 52.9 MB">Download WAV <span>52.9 MB</span></a><a href="https://drive.usercontent.google.com/download?id=1adAd_QpgvLrpE0Pds_790mX_-XIBVlOG&amp;export=download&amp;confirm=t" aria-label="Download FLAC for Identity Crises, 35.2 MB">Download FLAC <span>35.2 MB</span></a><a href="https://meadnyte.com/assets/audio/listen/fragments/identity-crises.mp3" download aria-label="Download MP3 for Identity Crises, 4.3 MB">Download MP3 <span>4.3 MB</span></a></div>
+          </li>
+          <li class="pitch-track" id="faulting">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true">11</span>
+              <div><h3>Faulting</h3><a class="pitch-read" href="https://meadnyte.com/listen/fragments/faulting/">Read poem<span class="sr-only"> for Faulting</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/fragments/faulting.mp3" aria-label="MP3 preview of Faulting"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://drive.usercontent.google.com/download?id=1QJ0vloznuEfZFfF3ApKXUiKjYy6rJ3L4&amp;export=download&amp;confirm=t" aria-label="Download WAV for Faulting, 51.4 MB">Download WAV <span>51.4 MB</span></a><a href="https://drive.usercontent.google.com/download?id=1LT6nNRMnfqEyw5k5EDfOz5a3dX18-Ibv&amp;export=download&amp;confirm=t" aria-label="Download FLAC for Faulting, 30.4 MB">Download FLAC <span>30.4 MB</span></a><a href="https://meadnyte.com/assets/audio/listen/fragments/faulting.mp3" download aria-label="Download MP3 for Faulting, 4.0 MB">Download MP3 <span>4.0 MB</span></a></div>
+          </li>
+          <li class="pitch-track" id="procrastination">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true">12</span>
+              <div><h3>Procrastination</h3><a class="pitch-read" href="https://meadnyte.com/listen/fragments/procrastination/">Read poem<span class="sr-only"> for Procrastination</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/fragments/procrastination.mp3" aria-label="MP3 preview of Procrastination"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://drive.usercontent.google.com/download?id=1PD8xkFvvHFGYug4czGPizCyiR4NQKcBa&amp;export=download&amp;confirm=t" aria-label="Download WAV for Procrastination, 30.1 MB">Download WAV <span>30.1 MB</span></a><a href="https://drive.usercontent.google.com/download?id=1GC8-efPXyT8dheG-2EDdZidfeAlWMr4E&amp;export=download&amp;confirm=t" aria-label="Download FLAC for Procrastination, 16.8 MB">Download FLAC <span>16.8 MB</span></a><a href="https://meadnyte.com/assets/audio/listen/fragments/procrastination.mp3" download aria-label="Download MP3 for Procrastination, 2.5 MB">Download MP3 <span>2.5 MB</span></a></div>
+          </li>
+          <li class="pitch-track" id="images">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true">13</span>
+              <div><h3>Images</h3><a class="pitch-read" href="https://meadnyte.com/listen/fragments/images/">Read poem<span class="sr-only"> for Images</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/fragments/images.mp3" aria-label="MP3 preview of Images"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://drive.usercontent.google.com/download?id=1EoMX63bBQBeH36qtzJtBw5TwFwyU0dlk&amp;export=download&amp;confirm=t" aria-label="Download WAV for Images, 25.4 MB">Download WAV <span>25.4 MB</span></a><a href="https://drive.usercontent.google.com/download?id=1nv-IjMI2DfUk1PjHH30CwOCruQGiev1F&amp;export=download&amp;confirm=t" aria-label="Download FLAC for Images, 14.5 MB">Download FLAC <span>14.5 MB</span></a><a href="https://meadnyte.com/assets/audio/listen/fragments/images.mp3" download aria-label="Download MP3 for Images, 2.0 MB">Download MP3 <span>2.0 MB</span></a></div>
+          </li>
+          <li class="pitch-track" id="ode-to-success">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true">14</span>
+              <div><h3>Ode To Success</h3><a class="pitch-read" href="https://meadnyte.com/listen/fragments/ode-to-success/">Read poem<span class="sr-only"> for Ode To Success</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/fragments/ode-to-success.mp3" aria-label="MP3 preview of Ode To Success"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://drive.usercontent.google.com/download?id=1Es9neHMsQWPaMb8TChfUzT5WuMR6V4Ej&amp;export=download&amp;confirm=t" aria-label="Download WAV for Ode To Success, 35.4 MB">Download WAV <span>35.4 MB</span></a><a href="https://drive.usercontent.google.com/download?id=1M6f-gjynlr3wpuL-VcTN7OTo1D2-SVet&amp;export=download&amp;confirm=t" aria-label="Download FLAC for Ode To Success, 20.1 MB">Download FLAC <span>20.1 MB</span></a><a href="https://meadnyte.com/assets/audio/listen/fragments/ode-to-success.mp3" download aria-label="Download MP3 for Ode To Success, 2.7 MB">Download MP3 <span>2.7 MB</span></a></div>
+          </li>
+          <li class="pitch-track" id="living-life">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true">15</span>
+              <div><h3>Living Life</h3><a class="pitch-read" href="https://meadnyte.com/listen/fragments/living-life/">Read poem<span class="sr-only"> for Living Life</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/fragments/living-life.mp3" aria-label="MP3 preview of Living Life"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://drive.usercontent.google.com/download?id=1qEaEY8ybPjV6immiosDeFJ950YH-4nmr&amp;export=download&amp;confirm=t" aria-label="Download WAV for Living Life, 27.1 MB">Download WAV <span>27.1 MB</span></a><a href="https://drive.usercontent.google.com/download?id=1Z41hGHR5UlgvQ58_rnpXo8sypPi1k1N_&amp;export=download&amp;confirm=t" aria-label="Download FLAC for Living Life, 14.9 MB">Download FLAC <span>14.9 MB</span></a><a href="https://meadnyte.com/assets/audio/listen/fragments/living-life.mp3" download aria-label="Download MP3 for Living Life, 2.2 MB">Download MP3 <span>2.2 MB</span></a></div>
+          </li>
+          <li class="pitch-track" id="stripe-man">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true">16</span>
+              <div><h3>Stripe Man</h3><a class="pitch-read" href="https://meadnyte.com/listen/fragments/stripe-man/">Read poem<span class="sr-only"> for Stripe Man</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/fragments/stripe-man.mp3" aria-label="MP3 preview of Stripe Man"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://drive.usercontent.google.com/download?id=1hA0V6UWDJY0j8JXFn3vy1dUTgJ9C_Czf&amp;export=download&amp;confirm=t" aria-label="Download WAV for Stripe Man, 28.9 MB">Download WAV <span>28.9 MB</span></a><a href="https://drive.usercontent.google.com/download?id=1EhPDgPFjPeoYguL_A1kaTYfhJmKt08Tq&amp;export=download&amp;confirm=t" aria-label="Download FLAC for Stripe Man, 15.9 MB">Download FLAC <span>15.9 MB</span></a><a href="https://meadnyte.com/assets/audio/listen/fragments/stripe-man.mp3" download aria-label="Download MP3 for Stripe Man, 2.4 MB">Download MP3 <span>2.4 MB</span></a></div>
+          </li>
+          <li class="pitch-track" id="rain">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true">17</span>
+              <div><h3>Rain</h3><a class="pitch-read" href="https://meadnyte.com/listen/fragments/rain/">Read poem<span class="sr-only"> for Rain</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/fragments/rain.mp3" aria-label="MP3 preview of Rain"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://drive.usercontent.google.com/download?id=1Xa7KwSaNRi3PxSY1oU3tR4ETkwOY00CY&amp;export=download&amp;confirm=t" aria-label="Download WAV for Rain, 24.0 MB">Download WAV <span>24.0 MB</span></a><a href="https://drive.usercontent.google.com/download?id=1XEX7yUE5VKQ992UGUphe-VMdRwNn0YSz&amp;export=download&amp;confirm=t" aria-label="Download FLAC for Rain, 15.1 MB">Download FLAC <span>15.1 MB</span></a><a href="https://meadnyte.com/assets/audio/listen/fragments/rain.mp3" download aria-label="Download MP3 for Rain, 1.9 MB">Download MP3 <span>1.9 MB</span></a></div>
+          </li>
+          <li class="pitch-track" id="santa-monica-boardwalk">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true">18</span>
+              <div><h3>Santa Monica Beachfront Walk At 6.00 pm</h3><a class="pitch-read" href="https://meadnyte.com/listen/fragments/santa-monica-boardwalk/">Read poem<span class="sr-only"> for Santa Monica Beachfront Walk At 6.00 pm</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/fragments/santa-monica-boardwalk.mp3" aria-label="MP3 preview of Santa Monica Beachfront Walk At 6.00 pm"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://drive.usercontent.google.com/download?id=1cJUpoGCQVgwNryQM_XfsfMcQScGcygIo&amp;export=download&amp;confirm=t" aria-label="Download WAV for Santa Monica Beachfront Walk At 6.00 pm, 15.2 MB">Download WAV <span>15.2 MB</span></a><a href="https://drive.usercontent.google.com/download?id=1FZWHoAEcq3064gMUDQgfIC5uQvMol75m&amp;export=download&amp;confirm=t" aria-label="Download FLAC for Santa Monica Beachfront Walk At 6.00 pm, 9.4 MB">Download FLAC <span>9.4 MB</span></a><a href="https://meadnyte.com/assets/audio/listen/fragments/santa-monica-boardwalk.mp3" download aria-label="Download MP3 for Santa Monica Beachfront Walk At 6.00 pm, 1.2 MB">Download MP3 <span>1.2 MB</span></a></div>
+          </li>
+          <li class="pitch-track" id="in-transit">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true">19</span>
+              <div><h3>In Transit</h3><a class="pitch-read" href="https://meadnyte.com/listen/fragments/in-transit/">Read poem<span class="sr-only"> for In Transit</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/fragments/in-transit.mp3" aria-label="MP3 preview of In Transit"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://drive.usercontent.google.com/download?id=1R01RJyHNvDmGvh_erZcKoA_OK2mER7I4&amp;export=download&amp;confirm=t" aria-label="Download WAV for In Transit, 30.5 MB">Download WAV <span>30.5 MB</span></a><a href="https://drive.usercontent.google.com/download?id=1IMTpe2UoZC0Wzhv_4ytX4WmiVyg6lUMV&amp;export=download&amp;confirm=t" aria-label="Download FLAC for In Transit, 18.9 MB">Download FLAC <span>18.9 MB</span></a><a href="https://meadnyte.com/assets/audio/listen/fragments/in-transit.mp3" download aria-label="Download MP3 for In Transit, 2.5 MB">Download MP3 <span>2.5 MB</span></a></div>
+          </li>
+          <li class="pitch-track" id="in-transit-take-two">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true">20</span>
+              <div><h3>In Transit — Take Two</h3><a class="pitch-read" href="https://meadnyte.com/listen/fragments/in-transit-take-two/">Read poem<span class="sr-only"> for In Transit — Take Two</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/fragments/in-transit-take-two.mp3" aria-label="MP3 preview of In Transit — Take Two"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://drive.usercontent.google.com/download?id=1PDJMbdtwVNLWJI_eIF1baDoQlAegDBOI&amp;export=download&amp;confirm=t" aria-label="Download WAV for In Transit — Take Two, 36.7 MB">Download WAV <span>36.7 MB</span></a><a href="https://drive.usercontent.google.com/download?id=13F29kpmt1jPxNLtezplfuCTGPVl_aXTe&amp;export=download&amp;confirm=t" aria-label="Download FLAC for In Transit — Take Two, 21.6 MB">Download FLAC <span>21.6 MB</span></a><a href="https://meadnyte.com/assets/audio/listen/fragments/in-transit-take-two.mp3" download aria-label="Download MP3 for In Transit — Take Two, 2.9 MB">Download MP3 <span>2.9 MB</span></a></div>
+          </li>
+          <li class="pitch-track" id="the-oracle">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true">21</span>
+              <div><h3>The Oracle — Parts I, II, III (FOLS)</h3><a class="pitch-read" href="https://meadnyte.com/listen/fragments/the-oracle/">Read poem<span class="sr-only"> for The Oracle — Parts I, II, III (FOLS)</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/fragments/the-oracle.mp3?v=fols-20260909" aria-label="MP3 preview of The Oracle — Parts I, II, III (FOLS)"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://drive.usercontent.google.com/download?id=1_nBT1SMg_jzA-iq9Nuu-l_6sAgOFRBxM&amp;export=download&amp;confirm=t" aria-label="Download WAV for The Oracle — Parts I, II, III (FOLS), 61.4 MB">Download WAV <span>61.4 MB</span></a><a href="https://drive.usercontent.google.com/download?id=181ajfpaKBqyjqkIuyHafDA5kzHsUgDTd&amp;export=download&amp;confirm=t" aria-label="Download FLAC for The Oracle — Parts I, II, III (FOLS), 41.2 MB">Download FLAC <span>41.2 MB</span></a><a href="https://meadnyte.com/assets/audio/listen/fragments/the-oracle.mp3?v=fols-20260909" download aria-label="Download MP3 for The Oracle — Parts I, II, III (FOLS), 4.9 MB">Download MP3 <span>4.9 MB</span></a></div>
+          </li>
+          <li class="pitch-track" id="the-universe">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true">22</span>
+              <div><h3>The Universe</h3><a class="pitch-read" href="https://meadnyte.com/listen/fragments/the-universe/">Read poem<span class="sr-only"> for The Universe</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/fragments/the-universe.mp3" aria-label="MP3 preview of The Universe"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://drive.usercontent.google.com/download?id=1SLxicrnnqVC6RRivt_YC63d8pmHuoZHp&amp;export=download&amp;confirm=t" aria-label="Download WAV for The Universe, 16.5 MB">Download WAV <span>16.5 MB</span></a><a href="https://drive.usercontent.google.com/download?id=1eaF51leqPAlkFDduotshMH42khf5-NKT&amp;export=download&amp;confirm=t" aria-label="Download FLAC for The Universe, 9.8 MB">Download FLAC <span>9.8 MB</span></a><a href="https://meadnyte.com/assets/audio/listen/fragments/the-universe.mp3" download aria-label="Download MP3 for The Universe, 1.3 MB">Download MP3 <span>1.3 MB</span></a></div>
+          </li>
+          <li class="pitch-track" id="time">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true">23</span>
+              <div><h3>Time</h3><a class="pitch-read" href="https://meadnyte.com/listen/fragments/time/">Read poem<span class="sr-only"> for Time</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/fragments/time.mp3" aria-label="MP3 preview of Time"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://drive.usercontent.google.com/download?id=1hPM8v-kihSvzk8p24OR9WzcKt8kTM_YV&amp;export=download&amp;confirm=t" aria-label="Download WAV for Time, 16.3 MB">Download WAV <span>16.3 MB</span></a><a href="https://drive.usercontent.google.com/download?id=1fEmF_0vdd03pGk0Ok75de2tprlvg8f5L&amp;export=download&amp;confirm=t" aria-label="Download FLAC for Time, 10.1 MB">Download FLAC <span>10.1 MB</span></a><a href="https://meadnyte.com/assets/audio/listen/fragments/time.mp3" download aria-label="Download MP3 for Time, 1.3 MB">Download MP3 <span>1.3 MB</span></a></div>
+          </li>
+          <li class="pitch-track" id="time-in-retrospect">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true">24</span>
+              <div><h3>Time . . In Retrospect!</h3><a class="pitch-read" href="https://meadnyte.com/listen/fragments/time-in-retrospect/">Read poem<span class="sr-only"> for Time . . In Retrospect!</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/fragments/time-in-retrospect.mp3" aria-label="MP3 preview of Time . . In Retrospect!"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://drive.usercontent.google.com/download?id=1t_Oywbtp9X72Aem4xCQ-btF64i1aBzh_&amp;export=download&amp;confirm=t" aria-label="Download WAV for Time . . In Retrospect!, 69.3 MB">Download WAV <span>69.3 MB</span></a><a href="https://drive.usercontent.google.com/download?id=1ui8OYJLGGTZN6izQIY3jSPPuziQqVrlY&amp;export=download&amp;confirm=t" aria-label="Download FLAC for Time . . In Retrospect!, 43.5 MB">Download FLAC <span>43.5 MB</span></a><a href="https://meadnyte.com/assets/audio/listen/fragments/time-in-retrospect.mp3" download aria-label="Download MP3 for Time . . In Retrospect!, 5.6 MB">Download MP3 <span>5.6 MB</span></a></div>
+          </li>
+        </ul>
+      </section>
+      <section class="pitch-section" id="oracle-versions" aria-labelledby="oracle-versions-title">
+        <header><h2 id="oracle-versions-title">The Oracle Dreadnought Version</h2></header>
+        <ul class="pitch-list room-module--playlist" role="list">
+          <li class="pitch-track" id="dreadnought-oracle">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true"></span>
+              <div><h3>Dreadnought Oracle</h3><a class="pitch-read" href="https://meadnyte.com/listen/releases/the-oracle-dreadnought-version/">Release page<span class="sr-only"> for Dreadnought Oracle</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/releases/the-oracle-dreadnought-version.mp3" aria-label="MP3 preview of Dreadnought Oracle"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://drive.usercontent.google.com/download?id=1xbOMcVFh-y6I9yY6FDpciUgz8zRDuC7V&amp;export=download&amp;confirm=t" aria-label="Download WAV for Dreadnought Oracle, 63.0 MB">Download WAV <span>63.0 MB</span></a><a href="https://drive.usercontent.google.com/download?id=1MXlCL2s-i3Q7nyLtyR8obGdQer4E-X-X&amp;export=download&amp;confirm=t" aria-label="Download FLAC for Dreadnought Oracle, 22.4 MB">Download FLAC <span>22.4 MB</span></a><a href="https://meadnyte.com/assets/audio/listen/releases/the-oracle-dreadnought-version.mp3" download aria-label="Download MP3 for Dreadnought Oracle, 5.7 MB">Download MP3 <span>5.7 MB</span></a></div>
+          </li>
+          <li class="pitch-track" id="dub-the-oracle">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true"></span>
+              <div><h3>Dub The Oracle</h3><a class="pitch-read" href="https://music.apple.com/us/album/dub-the-oracle/6819457160?i=6819457162">Apple Music<span class="sr-only"> for Dub The Oracle</span></a></div>
+            </div>
+            <div><a class="pitch-read" href="https://www.youtube.com/watch?v=xqS3WlXILzo">Listen on YouTube<span class="sr-only"> to Dub The Oracle</span></a></div>
+            <div class="pitch-files"><a href="https://drive.usercontent.google.com/download?id=1LUyjyjWZwOA5hEzuJMeo8gu0HOA_ZdBr&amp;export=download&amp;confirm=t" aria-label="Download WAV for Dub The Oracle, 80.7 MB">Download WAV <span>80.7 MB</span></a><a href="https://drive.usercontent.google.com/download?id=1Qbvkerw5gCz14suwqgwm3nJpmBoKpYMI&amp;export=download&amp;confirm=t" aria-label="Download FLAC for Dub The Oracle, 55.1 MB">Download FLAC <span>55.1 MB</span></a></div>
+          </li>
+        </ul>
+      </section>
+      <section class="pitch-section" id="other-releases" aria-labelledby="other-releases-title">
+        <header><h2 id="other-releases-title">Other House releases</h2><p>Singles available on streaming platforms.</p></header>
+        <ul class="pitch-list room-module--playlist" role="list">
+          <li class="pitch-track" id="waiting">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true"></span>
+              <div><h3>Waiting</h3><a class="pitch-read" href="https://meadnyte.com/listen/releases/waiting/">Release page<span class="sr-only"> for Waiting</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/releases/waiting.mp3" aria-label="MP3 preview of Waiting"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://meadnyte.com/assets/audio/listen/releases/waiting.mp3" download aria-label="Download MP3 for Waiting, 5.7 MB">Download MP3 <span>5.7 MB</span></a></div>
+          </li>
+          <li class="pitch-track" id="waiting-ii">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true"></span>
+              <div><h3>Waiting II</h3><a class="pitch-read" href="https://meadnyte.com/listen/releases/waiting-ii/">Release page<span class="sr-only"> for Waiting II</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/releases/waiting-ii.mp3" aria-label="MP3 preview of Waiting II"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://meadnyte.com/assets/audio/listen/releases/waiting-ii.mp3" download aria-label="Download MP3 for Waiting II, 6.7 MB">Download MP3 <span>6.7 MB</span></a></div>
+          </li>
+          <li class="pitch-track" id="i-love-you">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true"></span>
+              <div><h3>I Love You</h3><a class="pitch-read" href="https://meadnyte.com/listen/releases/i-love-you/">Release page<span class="sr-only"> for I Love You</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/releases/i-love-you.mp3" aria-label="MP3 preview of I Love You"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://meadnyte.com/assets/audio/listen/releases/i-love-you.mp3" download aria-label="Download MP3 for I Love You, 12.3 MB">Download MP3 <span>12.3 MB</span></a></div>
+          </li>
+          <li class="pitch-track" id="being">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true"></span>
+              <div><h3>Be.......ing</h3><a class="pitch-read" href="https://meadnyte.com/listen/releases/being/">Release page<span class="sr-only"> for Be.......ing</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/releases/being.mp3" aria-label="MP3 preview of Be.......ing"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://meadnyte.com/assets/audio/listen/releases/being.mp3" download aria-label="Download MP3 for Be.......ing, 10.7 MB">Download MP3 <span>10.7 MB</span></a></div>
+          </li>
+        </ul>
+      </section>
+      <section class="pitch-section" id="soundtrack" aria-labelledby="soundtrack-title">
+        <header><h2 id="soundtrack-title">You Don’t Know</h2><p>The four released soundtrack tracks.</p></header>
+        <ul class="pitch-list room-module--playlist" role="list">
+          <li class="pitch-track" id="nocturne-of-our-unknowing">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true"></span>
+              <div><h3>Nocturne of Our Unknowing</h3><a class="pitch-read" href="https://meadnyte.com/listen/ydk/nocturne-of-our-unknowing/">Release page<span class="sr-only"> for Nocturne of Our Unknowing</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/ydk/nocturne-of-our-unknowing.mp3" aria-label="MP3 preview of Nocturne of Our Unknowing"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://meadnyte.com/assets/audio/listen/ydk/nocturne-of-our-unknowing.mp3" download aria-label="Download MP3 for Nocturne of Our Unknowing, 10.1 MB">Download MP3 <span>10.1 MB</span></a></div>
+          </li>
+          <li class="pitch-track" id="dissonant-devotion">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true"></span>
+              <div><h3>Dissonant Devotion</h3><a class="pitch-read" href="https://meadnyte.com/listen/ydk/dissonant-devotion/">Release page<span class="sr-only"> for Dissonant Devotion</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/ydk/dissonant-devotion.mp3" aria-label="MP3 preview of Dissonant Devotion"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://meadnyte.com/assets/audio/listen/ydk/dissonant-devotion.mp3" download aria-label="Download MP3 for Dissonant Devotion, 12.3 MB">Download MP3 <span>12.3 MB</span></a></div>
+          </li>
+          <li class="pitch-track" id="the-weight-of-unknowing">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true"></span>
+              <div><h3>The Weight of Unknowing</h3><a class="pitch-read" href="https://meadnyte.com/listen/ydk/the-weight-of-unknowing/">Release page<span class="sr-only"> for The Weight of Unknowing</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/ydk/the-weight-of-unknowing.mp3" aria-label="MP3 preview of The Weight of Unknowing"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://meadnyte.com/assets/audio/listen/ydk/the-weight-of-unknowing.mp3" download aria-label="Download MP3 for The Weight of Unknowing, 11.7 MB">Download MP3 <span>11.7 MB</span></a></div>
+          </li>
+          <li class="pitch-track" id="the-dissonance-of-adoration">
+            <div class="pitch-identity">
+              <span class="pitch-index" aria-hidden="true"></span>
+              <div><h3>The Dissonance of Adoration</h3><a class="pitch-read" href="https://meadnyte.com/listen/ydk/the-dissonance-of-adoration/">Release page<span class="sr-only"> for The Dissonance of Adoration</span></a></div>
+            </div>
+            <div><audio class="pitch-player" controls preload="none" src="https://meadnyte.com/assets/audio/listen/ydk/the-dissonance-of-adoration.mp3" aria-label="MP3 preview of The Dissonance of Adoration"></audio><p class="pitch-status" role="status" hidden>MP3 preview unavailable. Open the track page to listen.</p></div>
+            <div class="pitch-files"><a href="https://meadnyte.com/assets/audio/listen/ydk/the-dissonance-of-adoration.mp3" download aria-label="Download MP3 for The Dissonance of Adoration, 10.8 MB">Download MP3 <span>10.8 MB</span></a></div>
+          </li>
+        </ul>
+      </section>
+        <p class="pitch-contact">AIFF available on request. <a href="https://meadnyte.com/contact/">Contact the House</a></p>
+      </div>
+    </main>
+    <footer class="house-frame__footer" aria-label="Site footer"><div class="house-frame__identity"><p>© 2026 House of Meadnyte. All rights reserved.</p><nav class="house-frame__legal" aria-label="Legal"><a href="https://meadnyte.com/legal/">Legal</a><a href="https://meadnyte.com/legal/privacy.htm">Privacy</a></nav></div><nav class="house-frame__signals" data-social-portals data-social-variant="quiet" aria-label="Meadnyte signal paths"></nav></footer>
+  </div>
+<script>
+(() => {
+  const players = [...document.querySelectorAll(".pitch-player")];
+  players.forEach((player) => {
+    player.addEventListener("play", () => {
+      players.forEach((other) => {
+        if (other !== player) other.pause();
+      });
+    });
+    player.addEventListener("error", () => {
+      const status = player.nextElementSibling;
+      status.hidden = false;
+    });
+  });
+})();
+</script>
+</body>
+</html>
